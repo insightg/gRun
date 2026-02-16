@@ -1,0 +1,84 @@
+{
+  "detection": {
+    "tiles": 6,
+    "tile_overlap": 0.05,
+    "default_min_score": 0.08
+  },
+  "tracking": {
+    "az_predict_tol_deg": 15.0,
+    "active_window": 8,
+    "camera_height_m": 2.5,
+    "min_views": 2,
+    "max_obs": 4,
+    "max_tri_error_m": 1.0
+  },
+  "vlm": {
+    "concurrent": 5,
+    "match_prompt": "You are matching objects across consecutive street-view panoramic images.\n\nCrop #0 (yellow border): NEW detection from the current image.\nCrops #1..#{n} (green border): existing tracked objects from recent images.\n\nWhich existing crop (if any) shows the SAME physical object as #0?\n\nRules:\n- Same object from different angles/scales is expected \u2014 that's a match.\n- MATCH = same physical structure (same pole, same sign).\n- If no track matches, respond \"new\".\n\nRespond ONLY with JSON (no markdown):\n{\"match\": \"#1\" or \"#2\" or ... or \"new\", \"confidence\": 0.0-1.0, \"reason\": \"brief\"}\n"
+  },
+  "mosaic": {
+    "cols": 5,
+    "rows": 4,
+    "tile_size_px": 220,
+    "label_height_px": 24,
+    "jpeg_quality": 85
+  },
+  "crop": {
+    "pad_px": 30,
+    "target_height_px": 512,
+    "max_strip_width_px": 2048,
+    "bbox_padding_frac": 0.15,
+    "max_crop_size_px": 512,
+    "jpeg_quality": 80
+  },
+  "paths": {
+    "runs_dir": "/workspace/runs",
+    "output_geojson_dir": "/app/geojson",
+    "api_keys": {
+      "openrouter_api_key": "",
+      "huggingface_token": "",
+      "google_maps_api_key": ""
+    },
+    "sam3_repo": "/app/sam3/sam3"
+  },
+  "panoramic": {
+    "image_width": 16000,
+    "image_height": 8000,
+    "subfolder_images": "panorama1/original",
+    "subfolder_import": "panorama1/import",
+    "image_pattern": "ladybug_panoramic_*.jpg"
+  },
+  "sam3": {
+    "device": "cuda:0",
+    "min_score": 0.15,
+    "simplify_eps": 2.0,
+    "min_contour_area": 50
+  },
+  "api": {
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "model": "google/gemini-2.5-flash-preview-09-2025",
+    "concurrent_requests": 10,
+    "timeout": 30,
+    "max_retries": 3
+  },
+  "image_processing": {
+    "max_crop_size": 512,
+    "jpeg_quality": 85,
+    "crop_padding": 0.15
+  },
+  "geojson": {
+    "coord_precision": 6
+  },
+  "classification": {
+    "sample_size": 100,
+    "temperature": 0.1,
+    "max_tokens": 300
+  },
+  "lidar": {
+    "laz_dir": "/workspace/runs/LAZ",
+    "crs_epsg": 32632,
+    "max_distance": 50,
+    "outlier_sigma": 2.0,
+    "min_points": 5
+  }
+}

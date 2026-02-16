@@ -1,0 +1,358 @@
+{
+  "lamp_post": {
+    "prompts": [
+      "A street lamp on a pole.",
+      "A street light pole from its base on the ground to the lamp on top.",
+      "A lamp head on a curved arm attached to a pole."
+    ],
+    "min_score": 0.50,
+    "iou_dedup": 0.4,
+    "crop_top": 0.10,
+    "crop_bottom": 0.75,
+    "dedup_radius": 4.0,
+    "max_ray_dist": 50.0,
+    "cross_dedup_radius": 12.0,
+    "classify": {
+      "subclasses": ["modern", "classic", "arm", "double", "bollard"],
+      "prompt": "Analyze this cropped panoramic image showing a street light / lamp post on an Italian road.\nClassify the type:\n- 'modern': modern LED or contemporary design lamp post\n- 'classic': traditional/ornamental street lamp (cast iron, decorative)\n- 'arm': wall-mounted arm lamp (attached to building or pole)\n- 'double': lamp post with two or more light heads\n- 'bollard': short bollard-style ground light\n- 'false_positive': not a lamp post / street light\n"
+    }
+  },
+  "road_sign": {
+    "prompts": [
+      "A road sign.",
+      "A traffic sign.",
+      "A street sign on a pole."
+    ],
+    "iou_dedup": 0.4,
+    "crop_top": 0.10,
+    "crop_bottom": 0.65,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 50.0,
+    "cross_dedup_radius": 6.0,
+    "classify": {
+      "subclasses": ["prohibition", "warning", "obligation", "information", "priority"],
+      "prompt": "Analyze this cropped panoramic image showing a road sign on an Italian road.\nClassify the broad category AND the specific sign type.\n\nCategories: prohibition, warning, obligation, information, priority\n  - 'prohibition': round sign with red border (speed limit, no entry, etc.)\n  - 'warning': triangular sign with red border (curves, crossings, etc.)\n  - 'obligation': round blue sign (mandatory direction, etc.)\n  - 'information': rectangular blue/green/white sign (street name, direction, etc.)\n  - 'priority': priority/yield/stop sign\n\nFor sign_type use a short snake_case label (e.g. no_entry, speed_limit, pedestrian_crossing, stop, direction_sign, no_parking, keep_right, etc.).\nIf this is a speed_limit sign, also include \"speed_value\" (integer km/h).\nIf the sign face is not visible (back of sign), use sign_type=\"unknown\".\nUse 'pole_only' if just a pole without visible sign face.\nUse 'false_positive' if not a road sign.\n",
+      "extra_fields": ["sign_type", "speed_value"]
+    }
+  },
+  "traffic_light": {
+    "prompts": [
+      "A traffic light.",
+      "A traffic signal on a pole."
+    ],
+    "iou_dedup": 0.4,
+    "crop_top": 0.10,
+    "crop_bottom": 0.60,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 50.0,
+    "cross_dedup_radius": 6.0,
+    "classify": {
+      "subclasses": ["vehicle", "pedestrian", "arrow", "flashing", "mounted"],
+      "prompt": "Analyze this cropped panoramic image showing a traffic signal on an Italian road.\nClassify the type:\n- 'vehicle': standard vehicle traffic light (red/yellow/green)\n- 'pedestrian': pedestrian crossing signal\n- 'arrow': directional arrow traffic light\n- 'flashing': flashing yellow/red warning signal\n- 'mounted': overhead or gantry-mounted signal\n- 'false_positive': not a traffic light\n"
+    }
+  },
+  "tree": {
+    "positioning": "ray-lidar",
+    "lidar": {
+      "class_out": "tree_lidar",
+      "search_radius": 6.0,
+      "min_lidar_pts": 15,
+      "pole_z_min": 1.0,
+      "pole_z_max": 30.0,
+      "cluster_radius": 3.0,
+      "max_tri_error": 15.0,
+      "max_dist_road": 30.0,
+      "dedup_radius": 4.0,
+      "height_min": 2.5,
+      "height_max": 35.0
+    },
+    "prompts": [
+      "A tree.",
+      "A large tree with leafy canopy.",
+      "A row of trees along the road."
+    ],
+    "iou_dedup": 0.3,
+    "crop_top": 0.08,
+    "crop_bottom": 0.65,
+    "dedup_radius": 4.0,
+    "max_ray_dist": 60.0,
+    "az_bottom": true,
+    "cross_dedup_radius": 8.0,
+    "classify": {
+      "subclasses": ["deciduous", "conifer", "palm", "hedge", "shrub"],
+      "prompt": "Analyze this cropped panoramic image showing a tree or vegetation on an Italian road.\nClassify the type:\n- 'deciduous': broadleaf deciduous tree (plane, oak, linden, etc.)\n- 'conifer': coniferous/evergreen tree (pine, cypress, cedar)\n- 'palm': palm tree\n- 'hedge': trimmed hedge or bush row\n- 'shrub': small ornamental shrub or bush\n- 'false_positive': not a tree or vegetation\n"
+    }
+  },
+  "trash_bin": {
+    "prompts": [
+      "A trash bin.",
+      "A waste container on the sidewalk."
+    ],
+    "iou_dedup": 0.4,
+    "crop_top": 0.15,
+    "crop_bottom": 0.75,
+    "dedup_radius": 2.5,
+    "max_ray_dist": 40.0,
+    "cross_dedup_radius": 5.0,
+    "classify": {
+      "subclasses": ["wheelie", "public", "recycling", "dumpster", "basket"],
+      "prompt": "Analyze this cropped panoramic image showing a waste container on an Italian road.\nClassify the type:\n- 'wheelie': standard wheelie bin (household rolling bin)\n- 'public': public street litter bin (small, mounted or standing)\n- 'recycling': colour-coded recycling bin (glass, paper, plastic)\n- 'dumpster': large commercial dumpster or skip\n- 'basket': small wire or mesh waste basket\n- 'false_positive': not a trash bin / waste container\n"
+    }
+  },
+  "dehors": {
+    "prompts": [
+      "Outdoor seating area.",
+      "Tables and chairs on the sidewalk."
+    ],
+    "iou_dedup": 0.3,
+    "crop_top": 0.15,
+    "crop_bottom": 0.75,
+    "dedup_radius": 5.0,
+    "max_ray_dist": 40.0,
+    "cross_dedup_radius": 8.0,
+    "classify": {
+      "subclasses": ["tables", "chairs", "umbrella", "enclosed", "canopy", "awning", "planter"],
+      "prompt": "Analyze this cropped panoramic image showing an outdoor structure on an Italian street (dehors, canopy, or awning).\nClassify the type:\n- 'tables': outdoor dining tables with chairs on the sidewalk\n- 'chairs': chairs or benches only (no tables)\n- 'umbrella': parasol / umbrella setup\n- 'enclosed': semi-enclosed terrace (with partitions or screens)\n- 'canopy': permanent canopy, pergola, or covered structure over the sidewalk\n- 'awning': retractable awning or fabric shade extending from a building facade\n- 'planter': planter boxes or flower barriers defining outdoor area\n- 'false_positive': NOT a dehors, canopy, or awning \u2014 includes: building walls, windows, doors, road signs, vehicles, or unrelated objects\n"
+    }
+  },
+  "manhole": {
+    "prompts": [
+      "A manhole cover on the road surface.",
+      "A drainage grate or utility cover embedded in the road.",
+      "A metal or concrete access cover flush with the road surface."
+    ],
+    "iou_dedup": 0.4,
+    "crop_top": 0.40,
+    "crop_bottom": 0.82,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 30.0,
+    "track_dedup_radius": 0.4,
+    "cross_dedup_radius": 0.8,
+    "classify": {
+      "subclasses": ["circular", "rectangular", "grate", "utility"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected manhole or utility cover on an Italian road.\nClassify the type:\n- 'circular': round metal manhole cover flush with road\n- 'rectangular': rectangular metal cover or plate flush with road\n- 'grate': drainage grate with parallel bars or slots\n- 'utility': small utility access cover (telecom, electric, gas, water)\n- 'false_positive': NOT a manhole/cover \u2014 includes: road crack, pothole, asphalt patch, road marking, shadow, painted line, crosswalk, road sign, any object not embedded in the road surface\nIMPORTANT: only classify as manhole if you see a distinct metal/concrete cover or grate flush with the road.\n"
+    }
+  },
+  "road_crack": {
+    "prompts": [
+      "A crack or fissure in the asphalt road surface.",
+      "A pothole with broken asphalt edges.",
+      "Damaged deteriorated asphalt with visible cracks."
+    ],
+    "iou_dedup": 0.3,
+    "crop_top": 0.40,
+    "crop_bottom": 0.82,
+    "dedup_radius": 5.0,
+    "max_ray_dist": 30.0,
+    "classify": {
+      "subclasses": ["linear", "branched", "pothole", "alligator", "patch"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected road surface defect.\nClassify the type:\n- 'linear': single crack line on asphalt\n- 'branched': branching/forking cracks\n- 'pothole': hole with broken asphalt edges\n- 'alligator': interconnected web/spider pattern (alligator cracking)\n- 'patch': asphalt repair patch (darker rectangle on road, NOT a metal cover)\n- 'false_positive': NOT a road defect \u2014 includes: manhole cover (round/square metal or concrete lid), drain grate, utility cover, road marking, painted line, shadow, reflection, crosswalk, any metal plate on road\nIMPORTANT: circular or rectangular metal/concrete covers on the road are ALWAYS false_positive, never patch.\n",
+      "keep_only": ["linear", "branched", "pothole", "alligator", "patch"]
+    }
+  },
+  "driveway": {
+    "prompts": [
+      "A driveway entrance.",
+      "A vehicle gate or entrance."
+    ],
+    "iou_dedup": 0.3,
+    "crop_top": 0.15,
+    "crop_bottom": 0.75,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["paved", "gravel", "gate", "ramp", "curb_cut"],
+      "prompt": "Analyze this cropped panoramic image showing a driveway or vehicle entrance on an Italian road.\nClassify the type:\n- 'paved': paved driveway entrance (asphalt or concrete)\n- 'gravel': unpaved / gravel driveway\n- 'gate': gated entrance (with visible gate or barrier)\n- 'ramp': vehicle ramp or sloped access\n- 'curb_cut': lowered curb / dropped kerb for vehicle access\n- 'false_positive': not a driveway or vehicle entrance\n"
+    }
+  },
+  "house_door": {
+    "prompts": [
+      "A house entrance door.",
+      "A building front door.",
+      "A door on a building facade."
+    ],
+    "iou_dedup": 0.4,
+    "crop_top": 0.15,
+    "crop_bottom": 0.75,
+    "dedup_radius": 4.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["residential", "commercial", "garage", "gate", "service"],
+      "prompt": "Analyze this cropped panoramic image showing a door or entrance on an Italian building.\nClassify the type:\n- 'residential': residential house/apartment entrance door\n- 'commercial': shop/office/commercial entrance door\n- 'garage': garage door or roller shutter\n- 'gate': pedestrian gate or courtyard entrance\n- 'service': service/utility door (small, usually metal)\n- 'false_positive': not a door or entrance\n"
+    }
+  },
+  "bench": {
+    "prompts": [
+      "A bench on the sidewalk.",
+      "A public seating bench along the street.",
+      "A park bench or street bench."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.4,
+    "crop_top": 0.20,
+    "crop_bottom": 0.80,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["public", "private", "stone", "wooden", "metal"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected bench on an Italian street or sidewalk.\nClassify the type:\n- 'public': public street bench (municipal, usually metal or wood with metal frame)\n- 'private': private bench outside a shop, bar, or residence\n- 'stone': stone or concrete bench (often built into walls or planters)\n- 'wooden': fully wooden bench (park-style)\n- 'metal': fully metal bench (modern design)\n- 'false_positive': NOT a bench \u2014 includes: chairs, tables, barriers, bollards, planters, ledges, or any object that is not a seating bench\n"
+    }
+  },
+  "road_marking": {
+    "prompts": [
+      "A pedestrian crossing with white stripes painted on the road.",
+      "Road markings painted on the asphalt surface.",
+      "A stop line or crosswalk marking on the road.",
+      "White or yellow lane markings, arrows, or symbols painted on the road."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.3,
+    "crop_top": 0.40,
+    "crop_bottom": 0.82,
+    "dedup_radius": 5.0,
+    "max_ray_dist": 30.0,
+    "classify": {
+      "subclasses": ["crosswalk", "stop_line", "arrow", "lane_line", "symbol", "text"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected road marking painted on an Italian road surface.\nClassify the type:\n- 'crosswalk': pedestrian crossing (white stripes across the road)\n- 'stop_line': stop line or give-way line at an intersection\n- 'arrow': directional arrow painted on the road (straight, left, right, etc.)\n- 'lane_line': lane divider or road edge line (white or yellow)\n- 'symbol': painted symbol on road (speed limit number, bike symbol, bus lane, etc.)\n- 'text': painted text on road (STOP, BUS, ZTL, etc.)\n- 'false_positive': NOT a road marking \u2014 includes: shadow, crack, manhole cover, road patch, oil stain, drainage grate, or any non-painted feature\n"
+    }
+  },
+  "fire_hydrant": {
+    "prompts": [
+      "A fire hydrant on the sidewalk.",
+      "A red or yellow fire hydrant near the road.",
+      "A street fire hydrant or standpipe."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.4,
+    "crop_top": 0.25,
+    "crop_bottom": 0.80,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 30.0,
+    "classify": {
+      "subclasses": ["above_ground", "flush", "wall_mounted", "pillar"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected fire hydrant on an Italian street or sidewalk.\nClassify the type:\n- 'above_ground': standard above-ground fire hydrant (red, yellow, or painted metal post)\n- 'flush': flush/underground hydrant with surface plate or cover\n- 'wall_mounted': wall-mounted hydrant connection or standpipe on a building\n- 'pillar': tall pillar-style hydrant or water column\n- 'false_positive': NOT a fire hydrant \u2014 includes: bollards, posts, meters, valve covers, or any non-hydrant object\n"
+    }
+  },
+  "road_barrier": {
+    "prompts": [
+      "A bollard or post blocking vehicle access.",
+      "A metal road barrier or guardrail.",
+      "A concrete or metal barrier on the road or sidewalk.",
+      "A row of bollards along the sidewalk edge."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.3,
+    "crop_top": 0.20,
+    "crop_bottom": 0.80,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["bollard", "guardrail", "jersey_barrier", "chain", "flexible_post"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected road barrier or bollard on an Italian street.\nClassify the type:\n- 'bollard': fixed metal or stone bollard/post blocking vehicle access\n- 'guardrail': metal guardrail or safety barrier along roadside\n- 'jersey_barrier': concrete jersey barrier or new jersey wall\n- 'chain': chain or rope barrier between posts\n- 'flexible_post': flexible delineator post or plastic bollard\n- 'false_positive': NOT a road barrier \u2014 includes: lamp posts, sign poles, fences, walls, utility poles, or any non-barrier object\n"
+    }
+  },
+  "passo_carrabile": {
+    "prompts": [
+      "A white rectangular sign with text PASSO CARRABILE and a no-parking or no-stopping symbol.",
+      "An Italian private driveway sign with PASSO CARRABILE written on it.",
+      "A wall-mounted sign showing a no-parking symbol with PASSO CARRABILE text below."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.4,
+    "crop_top": 0.10,
+    "crop_bottom": 0.70,
+    "dedup_radius": 4.0,
+    "max_ray_dist": 30.0,
+    "classify": {
+      "subclasses": ["standard", "custom", "old_style"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected PASSO CARRABILE sign on an Italian building or wall.\nThis is a specific Italian sign: white rectangular background with a no-parking or no-stopping symbol and the text 'PASSO CARRABILE'.\nClassify the type:\n- 'standard': standard municipal PASSO CARRABILE sign (white, with official no-parking symbol and text)\n- 'custom': custom or non-standard passo carrabile sign (different design or format)\n- 'old_style': old/faded/vintage passo carrabile sign\n- 'false_positive': NOT a passo carrabile sign \u2014 includes: other road signs, house number plates, generic no-parking signs without PASSO CARRABILE text, or any sign without the specific PASSO CARRABILE wording\n"
+    }
+  },
+  "bus_shelter": {
+    "prompts": [
+      "A bus stop shelter or canopy on the sidewalk.",
+      "A glass or metal bus stop waiting area.",
+      "A covered bus stop with a bench or sign."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.3,
+    "crop_top": 0.10,
+    "crop_bottom": 0.75,
+    "dedup_radius": 8.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["glass", "metal", "open", "modern", "historic"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected bus stop shelter on an Italian street.\nClassify the type:\n- 'glass': glass-panelled bus shelter (transparent walls)\n- 'metal': metal/steel bus shelter with solid panels\n- 'open': open bus stop with roof/canopy but no side panels\n- 'modern': modern design bus shelter (LED displays, advertising panels)\n- 'historic': historic or ornamental bus shelter/kiosk\n- 'false_positive': NOT a bus shelter \u2014 includes: shop awnings, building canopies, phone booths, kiosks not at bus stops, or any non-bus-stop structure\n"
+    }
+  },
+  "public_clock": {
+    "prompts": [
+      "A public clock on a pole or mounted on a building.",
+      "A street clock or tower clock visible from the road.",
+      "A clock face on a building facade or lamp post."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.4,
+    "crop_top": 0.05,
+    "crop_bottom": 0.60,
+    "dedup_radius": 5.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["pole_mounted", "building_mounted", "tower", "freestanding"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected public clock on an Italian street.\nClassify the type:\n- 'pole_mounted': clock mounted on a pole or lamp post\n- 'building_mounted': clock on a building facade or wall\n- 'tower': clock tower or bell tower clock\n- 'freestanding': freestanding clock column or pillar clock\n- 'false_positive': NOT a public clock \u2014 includes: shop signs, meters, thermometers, advertising displays, or any object without a visible clock face\n"
+    }
+  },
+  "fountain": {
+    "prompts": [
+      "A public drinking fountain or water fountain on the sidewalk.",
+      "A decorative stone or metal fountain in a square or park.",
+      "A small drinking water tap or nasone-style fountain on the street."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.4,
+    "crop_top": 0.15,
+    "crop_bottom": 0.80,
+    "dedup_radius": 5.0,
+    "max_ray_dist": 40.0,
+    "classify": {
+      "subclasses": ["drinking", "decorative", "nasone", "wall_mounted"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected fountain on an Italian street or square.\nClassify the type:\n- 'drinking': small public drinking fountain (metal or stone, usually with a tap)\n- 'decorative': decorative or monumental fountain (with basin, sculptures, water jets)\n- 'nasone': nasone-style cast iron drinking fountain (tall cylindrical column with curved spout)\n- 'wall_mounted': wall-mounted fountain or water spout on a building\n- 'false_positive': NOT a fountain \u2014 includes: fire hydrants, bollards, utility boxes, planters, or any object without visible water tap or basin\n"
+    }
+  },
+  "wheelchair_ramp": {
+    "prompts": [
+      "A wheelchair ramp or accessibility ramp at a building entrance.",
+      "A sloped concrete ramp for disabled access on the sidewalk.",
+      "A curb ramp or curb cut with tactile paving for wheelchair access."
+    ],
+    "min_score": 0.08,
+    "iou_dedup": 0.3,
+    "crop_top": 0.30,
+    "crop_bottom": 0.90,
+    "dedup_radius": 3.0,
+    "max_ray_dist": 30.0,
+    "classify": {
+      "subclasses": ["building_entrance", "curb_ramp", "portable", "integrated"],
+      "prompt": "Analyze this cropped panoramic image showing a suspected wheelchair ramp or accessibility ramp on an Italian street.\nClassify the type:\n- 'building_entrance': permanent ramp at a building entrance or doorway\n- 'curb_ramp': curb ramp or curb cut at sidewalk edge (lowered curb with tactile paving)\n- 'portable': portable or removable metal/aluminium ramp\n- 'integrated': ramp integrated into stairs or steps (combined stair+ramp)\n- 'false_positive': NOT a wheelchair ramp \u2014 includes: driveways, sloped sidewalks, stairs without ramp, normal curb cuts for vehicles, or any non-accessibility feature\n"
+    }
+  },
+  "building": {
+    "positioning": "building",
+    "prompts": [],
+    "iou_dedup": 0,
+    "crop_top": 0,
+    "crop_bottom": 0,
+    "dedup_radius": 0,
+    "max_ray_dist": 0,
+    "building": {
+      "min_height_m": 2.0,
+      "min_lidar_pts": 10,
+      "buffer_m": 5.0,
+      "pip_radius": 0.0,
+      "grid_cell_size": 3.0,
+      "overpass_timeout": 30,
+      "overpass_retries": 3,
+      "geocode_batch_delay": 0.2
+    }
+  }
+}
